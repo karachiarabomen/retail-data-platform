@@ -9,11 +9,11 @@ erDiagram
     FACT_ORDER_ITEMS ||--o{ DIM_DATE : "ordered on"
 
     FACT_ORDER_ITEMS {
-        bigint order_item_sk PK
+        text order_item_sk PK
         bigint order_item_id UK
         bigint order_id
-        bigint customer_sk FK
-        bigint product_sk FK
+        text customer_sk FK
+        text product_sk FK
         int order_date_sk FK
         int quantity
         numeric unit_price
@@ -30,7 +30,7 @@ erDiagram
     }
 
     DIM_CUSTOMER {
-        bigint customer_sk PK
+        text customer_sk PK
         bigint customer_id
         text first_name
         text last_name
@@ -49,7 +49,7 @@ erDiagram
     }
 
     DIM_PRODUCT {
-        bigint product_sk PK
+        text product_sk PK
         bigint product_id
         text sku
         text product_name
@@ -83,4 +83,5 @@ erDiagram
 * **Grain of `fact_order_items`:** One row represents a single product line item (`order_item_id`) within a customer order (`order_id`).
 * **Handling Historical Changes (SCD Type 2):** Attributes such as a customer's city (`dim_customer`) and a product's price (`dim_product`) change over time. Using surrogate keys (`customer_sk`, `product_sk`) alongside `valid_from`, `valid_to`, and `is_current` ensures historical orders remain accurately tied to the customer's location and product's catalog attributes at the time of purchase.
 * **Denormalization:** `addresses` is flattened into `dim_customer` and `categories` is flattened into `dim_product` to minimize joins for downstream BI queries.
+* **Payment Deduplication:** Multiple payment attempts per `order_id` are ranked using `ROW_NUMBER() OVER (PARTITION BY order_id ORDER BY paid_at DESC NULLS LAST, updated_at DESC)` so each line item reflects the final payment status without row fan-out.
 *
