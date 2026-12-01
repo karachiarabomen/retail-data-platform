@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: retail_staging
+    schema: staging
+    tables:
+      - name: categories
+      - name: customers
+      - name: addresses
+      - name: products
+      - name: orders
+      - name: order_items
+      - name: payments

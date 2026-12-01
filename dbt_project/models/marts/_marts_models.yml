@@ -1,0 +1,64 @@
+version: 2
+
+models:
+  - name: dim_customer
+    description: "Customer dimension with primary address and geopolitical zone."
+    columns:
+      - name: customer_sk
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_product
+    description: "Product dimension enriched with category details."
+    columns:
+      - name: product_sk
+        tests:
+          - unique
+          - not_null
+      - name: product_id
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_date
+    description: "Calendar date dimension."
+    columns:
+      - name: date_sk
+        tests:
+          - unique
+          - not_null
+
+  - name: fact_order_items
+    description: "Incremental fact table at the order line-item grain."
+    columns:
+      - name: order_item_sk
+        tests:
+          - unique
+          - not_null
+      - name: customer_sk
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_customer')
+              field: customer_sk
+      - name: product_sk
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_product')
+              field: product_sk
+      - name: order_date_sk
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_date')
+              field: date_sk
+      - name: order_status
+        tests:
+          - accepted_values:
+              values: ['pending', 'processing', 'shipped', 'delivered', 'completed', 'cancelled', 'refunded']
