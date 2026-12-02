@@ -11,7 +11,7 @@ WITH monthly_revenue AS (
     WHERE f.order_status NOT IN ('cancelled', 'refunded')
     GROUP BY 1
 )
-SELECT
+    SELECT
     sales_month,
     total_revenue,
     LAG(total_revenue) OVER (ORDER BY sales_month) AS prev_month_revenue,
