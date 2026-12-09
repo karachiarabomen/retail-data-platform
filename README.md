@@ -191,3 +191,17 @@ dbt test
 
 ### 5. Run Business Analysis Queries
 Execute [`sql/analysis_queries.sql`](sql/analysis_queries.sql) against your `analytics` schema to answer the 5 core business questions.
+
+## 📊 Retail Data Dashboard (Power BI)
+
+### Dashboard Preview
+![Retail Data Dashboard](powerbi_dashboard/image/retail_data_dashboardscrenshot.png)
+
+## 📊 Retail Data Dashboard (Power BI)
+
+Explore the live interactive report here: **[View Live Power BI Dashboard](https://app.powerbi.com/view?r=eyJrIjoiZDJjZGNkMTgtM2JlYy00ZTU3LTg0MjEtNmJmMjhhMTFiYTI1IiwidCI6ImJjN2Y1MzUzLTgxZTYtNDk5My1hZjI4LTBhZGUzNWI4NzU4ZCJ9)**
+
+### Dashboard Preview
+![Retail Data Dashboard](powerbi_dashboard/image/retail_data_dashboardscrenshot.png)
+
+
