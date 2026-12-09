@@ -204,7 +204,7 @@ Open [`powerbi_dashboard/retail_Data_Dashboard.pbix`](powerbi_dashboard/retail_D
 
 ## 📊 Retail Data Dashboard (Power BI)
 
-Explore the live interactive report here: **[View Live Power BI Dashboard](https://powerbi.com)**
+Explore the live interactive report here: **[View Live Power BI Dashboard](https://app.powerbi.com/view?r=eyJrIjoiZDJjZGNkMTgtM2JlYy00ZTU3LTg0MjEtNmJmMjhhMTFiYTI1IiwidCI6ImJjN2Y1MzUzLTgxZTYtNDk5My1hZjI4LTBhZGUzNWI4NzU4ZCJ9)**
 
 ### Dashboard Preview
 ![Retail Data Dashboard](powerbi_dashboard/image/retail_data_dashboardscrenshot.png)
