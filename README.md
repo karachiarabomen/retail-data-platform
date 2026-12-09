@@ -1,6 +1,6 @@
 # Online Retail Data Platform (ELT Pipeline)
 
-An end-to-end data engineering platform that extracts transactional e-commerce data from a read-only PostgreSQL source (`shop` schema on Supabase), loads it incrementally into a PostgreSQL data warehouse (`retail_staging`), and transforms it into an analytics-ready star schema (`analytics`) using **dbt**.
+An end-to-end data engineering platform that extracts transactional e-commerce data from a read-only PostgreSQL source (`shop` schema on Supabase), loads it incrementally into a PostgreSQL data warehouse (`retail_staging`), transforms it into an analytics-ready star schema (`analytics`) using **dbt**, and visualizes business KPIs in **Power BI**.
 
 ---
 
@@ -11,6 +11,7 @@ flowchart LR
     A[(Source PostgreSQL\nSupabase: shop schema\nRead-Only)] -->|Python Extract\nFull + Incremental Watermarks\nChunked Reads & Retries| B[(Data Warehouse\nretail_staging schema)]
     B -->|dbt Seed & Staging\nstg_* cleaning & deduplication| C[(Data Warehouse\nanalytics Star Schema)]
     C --> D[SQL Business Analysis\n5 Core KPIs]
+    C --> E[Power BI Dashboard\nInteractive Reporting]
 ```
 
 ---
@@ -148,6 +149,10 @@ retail-data-platform/
 │   │   └── marts/
 │   ├── seeds/
 │   └── tests/
+├── powerbi_dashboard/
+│   ├── retail_Data_Dashboard.pbix
+│   └── image/
+│       └── retail_data_dashboardscrenshot.png
 ├── logs/
 └── tests/
     └── test_conn.py
@@ -159,7 +164,7 @@ retail-data-platform/
 
 ### 1. Clone & Create Virtual Environment
 ```bash
-git clone <your-repo-url>
+git clone https://github.com
 cd retail-data-platform
 python -m venv .venv
 # Windows:
@@ -192,16 +197,14 @@ dbt test
 ### 5. Run Business Analysis Queries
 Execute [`sql/analysis_queries.sql`](sql/analysis_queries.sql) against your `analytics` schema to answer the 5 core business questions.
 
+### 6. Explore the BI Dashboard
+Open [`powerbi_dashboard/retail_Data_Dashboard.pbix`](powerbi_dashboard/retail_Data_Dashboard.pbix) in Power BI Desktop or view the live published report below.
+
+---
+
 ## 📊 Retail Data Dashboard (Power BI)
+
+Explore the live interactive report here: **[View Live Power BI Dashboard](https://powerbi.com)**
 
 ### Dashboard Preview
 ![Retail Data Dashboard](powerbi_dashboard/image/retail_data_dashboardscrenshot.png)
-
-## 📊 Retail Data Dashboard (Power BI)
-
-Explore the live interactive report here: **[View Live Power BI Dashboard](https://app.powerbi.com/view?r=eyJrIjoiZDJjZGNkMTgtM2JlYy00ZTU3LTg0MjEtNmJmMjhhMTFiYTI1IiwidCI6ImJjN2Y1MzUzLTgxZTYtNDk5My1hZjI4LTBhZGUzNWI4NzU4ZCJ9)**
-
-### Dashboard Preview
-![Retail Data Dashboard](powerbi_dashboard/image/retail_data_dashboardscrenshot.png)
-
-
