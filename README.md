@@ -156,6 +156,8 @@ erDiagram
 
 ![dbt Lineage Graph](docs/lineage_graph.png)
 
+The full dbt test execution completed successfully.
+
 ---
 
 ## Project Structure
