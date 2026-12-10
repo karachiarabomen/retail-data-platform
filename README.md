@@ -2,6 +2,22 @@
 
 An end-to-end data engineering platform that extracts transactional e-commerce data from a read-only PostgreSQL source (`shop` schema on Supabase), loads it incrementally into a PostgreSQL data warehouse (`retail_staging`), transforms it into an analytics-ready star schema (`analytics`) using **dbt**, and visualizes business KPIs in **Power BI**.
 
+## The project demonstrates practical data engineering concepts, including:
+
+- Python-based ETL development
+- Full and incremental data extraction
+- Batch processing and pagination
+- PostgreSQL data warehousing
+- UPSERT and idempotent loading
+- Watermark management
+- Retry and error handling
+- Pipeline execution monitoring
+- dbt transformations and dimensional - modelling
+- Data quality testing
+- SQL analytical reporting
+- Technical documentation and version control
+
+
 ---
 
 ## Architecture Overview
