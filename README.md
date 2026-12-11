@@ -49,7 +49,7 @@ flowchart LR
   - Database connection helpers in src/db.py implement automatic retries (3 attempts with wait intervals) and context managers so pooled connections always close cleanly.
   - Pipeline run history and simulated or runtime errors (with tracebacks) are recorded in logs/ and warehouse metadata. If a run fails mid-batch, the watermark remains unchanged and advances only after a table loads successfully—allowing python src/main.py to resume safely without duplicating rows.
 
-## Pipeline | Test Scenario | ValPipeline Validation & Reliability Testing
+## Pipeline Validation & Reliability Testing
 
 The ingestion layer was validated against core pagination, idempotency, and failure-recovery scenarios.
 
@@ -62,7 +62,7 @@ Recovery Rerun| Confirmed successful execution after a failed run.
 Partial-Chunk Recovery| Verified recovery in an isolated test schema.
 Watermark Protection| Verified watermark preservation after failure and advancement after successful retry in an isolated test schema.
 
-## Testing Qualification
+Testing Qualification
 
 The partial-chunk recovery and watermark protection tests were executed against a dedicated test schema. These results validate the underlying transaction and UPSERT recovery pattern rather than a simulated failure inside the full production pipeline.
 ---
