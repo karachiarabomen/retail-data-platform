@@ -36,12 +36,14 @@ flowchart LR
     C --> E[Power BI Dashboard\nInteractive Reporting]
 ```
 
----
-- **Idempotency:** Loads use `INSERT ... ON CONFLICT DO UPDATE` so re-running the pipeline does not create duplicate records.
+## Extract & Load Design (Python)
 
-- **Failure Handling & Recovery:**
-  - Database connection helpers in `src/db.py` implement automatic retries (3 attempts with wait intervals) and context managers so pooled connections always close cleanly.
-  - Pipeline run history and simulated or runtime errors (with tracebacks) are recorded in `logs/` and warehouse metadata. If a run fails mid-batch, the watermark remains unchanged and advances only after a table loads successfully, allowing `python src/main.py` to resume safely.
+- Extraction: Python ("psycopg2") extracts data from the read-only Supabase PostgreSQL source.
+- Full Refresh: Used for lookup tables such as categories, products, customers, and addresses.
+- Incremental Loading: Uses "updated_at" watermarks for transactional tables such as orders, order_items, and payments.
+- Batch Processing: Large datasets are extracted in chunks of up to 500 records.
+- Data Integrity: UPSERT operations prevent duplicate records during pipeline reruns.
+- Reliability: Retry mechanisms, transaction handling, logging, and watermark management support safe pipeline recovery.
 
 ---
 
