@@ -155,17 +155,22 @@ erDiagram
 
 The full dbt test execution completed successfully.
 
-## Data Quality Testing
+## Data Pipeline Validation & Reliability Testing
 
-| Source Table | Issue Identified | Business / Pipeline Impact | Resolution Implemented |
-|---|---|---|---|
-| All Source Tables | Duplicate primary key records | Risk of duplicate entities and inflated revenue | Applied ROW_NUMBER() deduplication, retaining the appropriate record per entity. |
-| orders | Inconsistent status values | Inconsistent order status reporting | Standardized values using LOWER(TRIM(status)). |
-| orders, order_items, products | Negative monetary amounts and prices | Potential distortion of revenue calculations | Investigated and handled invalid values using the documented transformation rules. |
-| orders, order_items, products | Missing primary keys and numeric attributes | Referential integrity and calculation issues | Excluded records with missing keys and applied justified numeric defaults. |
-| payments | Multiple payment attempts | Potential row multiplication and inaccurate payment aggregation | Ranked payment attempts using ROW_NUMBER() according to the transformation logic. |
-| customers, addresses | Whitespace and inconsistent capitalization | Inconsistent grouping and location reporting | Applied TRIM(), LOWER() and INITCAP(). |
+The ingestion layer was validated against core pagination, idempotency, and failure-recovery scenarios.
 
+Test Scenario| Validation Outcome
+Pagination| Extracted 3,651 order_items across 8 chunks.
+Idempotency| Reloaded 27 order_items without duplicates.
+Pipeline Run History| Recorded successful and failed executions.
+Failure Logging| Simulated an extraction failure and verified error logging.
+Recovery Rerun| Confirmed successful execution after a failed run.
+Partial-Chunk Recovery| Verified recovery in an isolated test schema.
+Watermark Protection| Verified watermark preservation after failure and advancement after successful retry in an isolated test schema.
+
+## Testing Qualification
+
+The partial-chunk recovery and watermark protection tests were executed against a dedicated test schema. These results validate the underlying transaction and UPSERT recovery pattern rather than a simulated failure inside the full production pipeline.
 ---
 
 ## Project Structure
