@@ -62,9 +62,11 @@ Recovery Rerun| Confirmed successful execution after a failed run.
 Partial-Chunk Recovery| Verified recovery in an isolated test schema.
 Watermark Protection| Verified watermark preservation after failure and advancement after successful retry in an isolated test schema.
 
-Testing Qualification
+## Testing Qualification
 
-The partial-chunk recovery and watermark protection tests were executed against a dedicated test schema. These results validate the underlying transaction and UPSERT recovery pattern rather than a simulated failure inside the full production pipeline.
+The partial-chunk recovery and watermark protection tests were executed against a dedicated test schema. 
+These results validate the underlying transaction and UPSERT recovery pattern rather than a simulated failure inside the full production pipeline.
+
 ---
 
 ## Warehouse Data Model (Star Schema)
