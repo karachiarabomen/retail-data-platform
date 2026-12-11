@@ -164,38 +164,16 @@ erDiagram
 
 The full dbt test execution completed successfully.
 
-## dbt Data Quality Testing
+## Data Quality Testing
 
-The dbt transformation layer was validated using automated data quality tests to ensure the reliability, consistency, and integrity of the analytical models.
-
-## Test Execution Results
-
-Metric| Result
-Total Tests Executed| 19
-Tests Passed| 19
-Tests Failed| 0
-Success Rate| 100%
-
-**Result:** All 19 dbt tests executed successfully, confirming that the tested data models satisfied their defined data quality constraints.
-
-## Data Quality Assessment and Resolutions
-
-During source data profiling and dbt staging transformations on the "shop" PostgreSQL schema, several data quality issues were identified and addressed before loading the cleaned data into the "analytics" star schema.
-
-Source Table| Issue Identified| Business / Pipeline Impact| Resolution Implemented
-All Source Tables| Duplicate primary key records| Risk of duplicate entities, inflated revenue and row multiplication.| Applied "ROW_NUMBER()" deduplication in staging models, retaining the latest record per entity ID.
-"orders"| Inconsistent status values and mixed casing| Fragmented order status reporting and inconsistent test results.| Standardized values using "LOWER(TRIM(status))" and normalized "complete" to "completed".
-"orders", "order_items", "products"| Negative monetary amounts and prices| Potential distortion of revenue and profit calculations.| Investigated and corrected invalid negative values, with explicit "NUMERIC(12,2)" casting.
-"orders", "order_items", "products"| Missing primary keys and numeric attributes| Potential referential integrity issues and incomplete calculations.| Excluded records with missing primary keys and applied appropriate numeric defaults where justified.
-"payments"| Multiple payment attempts per order| Potential row multiplication and inaccurate payment aggregation when joining with order items.| Ranked payment attempts using "ROW_NUMBER()" to identify the appropriate payment record according to the transformation logic.
-"customers", "addresses"| Whitespace and inconsistent text capitalization| Inconsistent customer grouping, matching and location reporting.| Standardized text fields using "TRIM()", "LOWER()" and "INITCAP()".
-
-Data Quality Outcome
-
-The identified issues were addressed through SQL-based staging transformations and validated using automated dbt tests.
-
-The result is a more consistent analytical dataset, supporting reliable dimensional modelling and downstream business intelligence reporting.
-
+| Source Table | Issue Identified | Business / Pipeline Impact | Resolution Implemented |
+|---|---|---|---|
+| All Source Tables | Duplicate primary key records | Risk of duplicate entities and inflated revenue | Applied ROW_NUMBER() deduplication, retaining the appropriate record per entity. |
+| orders | Inconsistent status values | Inconsistent order status reporting | Standardized values using LOWER(TRIM(status)). |
+| orders, order_items, products | Negative monetary amounts and prices | Potential distortion of revenue calculations | Investigated and handled invalid values using the documented transformation rules. |
+| orders, order_items, products | Missing primary keys and numeric attributes | Referential integrity and calculation issues | Excluded records with missing keys and applied justified numeric defaults. |
+| payments | Multiple payment attempts | Potential row multiplication and inaccurate payment aggregation | Ranked payment attempts using ROW_NUMBER() according to the transformation logic. |
+| customers, addresses | Whitespace and inconsistent capitalization | Inconsistent grouping and location reporting | Applied TRIM(), LOWER() and INITCAP(). |
 
 ---
 
