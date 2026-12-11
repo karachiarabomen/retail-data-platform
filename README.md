@@ -37,17 +37,11 @@ flowchart LR
 ```
 
 ---
+- **Idempotency:** Loads use `INSERT ... ON CONFLICT DO UPDATE` so re-running the pipeline does not create duplicate records.
 
-## Extract & Load Design (Python)
-
-- **Why Python:** Selected over managed sync tools for direct programmatic control over connection pooling (psycopg2), environment configuration (python-dotenv), batch chunking, incremental watermarks, UPSERT operations, retry handling, and execution logging.
-- Load Strategy:
-  - Full Refresh (TRUNCATE + load / upsert): Small, slowly changing lookup tables (categories, products, customers, addresses).
-  - Incremental Watermark Load (WHERE updated_at > last_updated_at): High-volume and frequently updated tables (orders, order_items, payments), using chunked reads (maximum chunk size of 500) on order_items to protect memory.
-- Idempotency: Loads use INSERT ... ON CONFLICT DO UPDATE so re-running the pipeline never creates duplicate records.
--** Failure Handling & Recovery:**
-  - Database connection helpers in src/db.py implement automatic retries (3 attempts with wait intervals) and context managers so pooled connections always close cleanly.
-  - Pipeline run history and simulated or runtime errors (with tracebacks) are recorded in logs/ and warehouse metadata. If a run fails mid-batch, the watermark remains unchanged and advances only after a table loads successfully—allowing python src/main.py to resume safely without duplicating rows.
+- **Failure Handling & Recovery:**
+  - Database connection helpers in `src/db.py` implement automatic retries (3 attempts with wait intervals) and context managers so pooled connections always close cleanly.
+  - Pipeline run history and simulated or runtime errors (with tracebacks) are recorded in `logs/` and warehouse metadata. If a run fails mid-batch, the watermark remains unchanged and advances only after a table loads successfully, allowing `python src/main.py` to resume safely.
 
 ---
 
