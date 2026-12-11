@@ -136,7 +136,7 @@ erDiagram
 
 ![dbt Lineage Graph](docs/lineage_graph.png)
 
-The full dbt test execution completed successfully.
+The full 19 dbt test execution completed successfully.
 
 | Test Scenario | Validation Outcome |
 |---|---|
