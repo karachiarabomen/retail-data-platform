@@ -243,7 +243,7 @@ retail-data-platform/
 
 ### 1. Clone & Create Virtual Environment
 ```bash
-git clone https://github.com
+git clone https://github.com/karachiarabomen/retail-data-platform.git
 cd retail-data-platform
 python -m venv .venv
 # Windows:
